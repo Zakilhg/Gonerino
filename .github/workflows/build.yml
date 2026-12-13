@@ -20,7 +20,13 @@ jobs:
           go-version: stable
 
       - name: Prepare Theos
-        uses: Randomblock1/theos-action@v1.5
+        run: |
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 https://github.com/theos/sdks.git /tmp/theos-sdks
+          mkdir -p "$HOME/theos/sdks"
+          mv /tmp/theos-sdks/*.sdk "$HOME/theos/sdks/"
+          ls "$HOME/theos/sdks"
 
       - name: Clone YouTubeHeader
         run: git clone --depth 1 https://github.com/PoomSmart/YouTubeHeader $THEOS/include/YouTubeHeader
