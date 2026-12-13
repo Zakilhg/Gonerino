@@ -37,7 +37,7 @@ jobs:
 
       - name: Prepare GNU Make
         run: |
-          brew install make
+          brew install make ldid dpkg
           gmake --version
 
       - name: Extract Values
