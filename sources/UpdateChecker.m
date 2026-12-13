@@ -109,7 +109,7 @@ static void GonerinoCheckLatestRelease(void)
         ![defaults boolForKey:@"GonerinoCheckForUpdates"])
         return;
     NSURL *URL =
-        [NSURL URLWithString:@"https://api.github.com/repos/castdrian/Gonerino/releases/latest"];
+        [NSURL URLWithString:@"https://api.github.com/repos/Zakilhg/Gonerino/releases/latest"];
     if (!URL)
         return;
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:URL];
@@ -133,7 +133,7 @@ static void GonerinoCheckLatestRelease(void)
                   return;
               NSString *URLString = [release[@"html_url"] isKindOfClass:[NSString class]]
                                         ? release[@"html_url"]
-                                        : @"https://github.com/castdrian/Gonerino/releases/latest";
+                                        : @"https://github.com/Zakilhg/Gonerino/releases/latest";
               GonerinoScheduleUpdateNotification(latestVersion, URLString);
           }];
     [task resume];

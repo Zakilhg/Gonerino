@@ -1,3 +1,16 @@
+# Gonerino (Zaki's version)
+
+A personal fork of [castdrian/Gonerino](https://github.com/castdrian/Gonerino) with extra playback options. All of them are **off by default**. Turn them on in YouTube > Settings > Gonerino:
+
+- **Play Video Audio During Calls**: keeps the video playing alongside a phone, FaceTime or WhatsApp call instead of pausing.
+- **Picture-in-Picture During Calls**: lets you start PiP while on a call.
+- **Pause When Headphones Disconnect**: pauses the video when wired headphones, AirPods or other Bluetooth audio disconnect.
+- **Call Debug Messages**: shows short on-screen messages explaining what happened, for testing.
+
+Builds come from GitHub Actions: see the **Build** workflow artifacts, or run the **Release** workflow. Everything below is the original README.
+
+---
+
 # Gonerino
 
 [![Release](https://github.com/castdrian/Gonerino/actions/workflows/release.yml/badge.svg)](https://github.com/castdrian/Gonerino/actions/workflows/release.yml)

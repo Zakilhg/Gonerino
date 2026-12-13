@@ -1,12 +1,13 @@
-Package: dev.adrian.gonerino
+Package: dev.zakilhg.gonerino
 Name: Gonerino
-Version: 1.8.10
+Version: 1.8.10-zaki1
 Architecture: iphoneos-arm
-Description: Remove videos uploaded by specific channels
-Maintainer: Adrian Castro
-Author: Adrian Castro
+Description: Remove videos uploaded by specific channels. Zaki's version: video audio and picture-in-picture during calls, pause when headphones disconnect.
+Maintainer: Zakilhg
+Author: Adrian Castro (original), Zakilhg (call features)
 Icon: https://repo.adriancastro.dev/assets/gonerino.svg
 Section: Tweaks
 Depends: ellekit
-Depiction: https://repo.adriancastro.dev/depictions/web/?p=dev.adrian.gonerino
-SileoDepiction: https://repo.adriancastro.dev/depictions/native/dev.adrian.gonerino/depiction.json
+Conflicts: dev.adrian.gonerino
+Replaces: dev.adrian.gonerino
+Provides: dev.adrian.gonerino

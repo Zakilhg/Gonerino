@@ -9,7 +9,7 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = Gonerino
 
 $(TWEAK_NAME)_FILES = $(filter-out sources/ReelSequenceFilter.m,$(shell find sources -name "*.x*" -o -name "*.m*"))
-$(TWEAK_NAME)_FRAMEWORKS = UIKit Foundation UserNotifications UniformTypeIdentifiers MobileCoreServices
+$(TWEAK_NAME)_FRAMEWORKS = UIKit Foundation UserNotifications UniformTypeIdentifiers MobileCoreServices AVFoundation CallKit
 $(TWEAK_NAME)_CFLAGS = -fobjc-arc -DPACKAGE_VERSION='@"$(shell grep '^Version:' control | cut -d' ' -f2)"' -Iheaders
 
 include $(THEOS_MAKE_PATH)/tweak.mk
