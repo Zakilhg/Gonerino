@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Prepare Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Prepare Theos
+        uses: Randomblock1/theos-action@v1.5
+
+      - name: Clone YouTubeHeader
+        run: git clone --depth 1 https://github.com/PoomSmart/YouTubeHeader $THEOS/include/YouTubeHeader
+
+      - name: Prepare GNU Make
+        run: brew install make
+
+      - name: Build package
+        run: gmake package FINALPACKAGE=1
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gonerino-deb
+          path: packages/*.deb
+          if-no-files-found: error

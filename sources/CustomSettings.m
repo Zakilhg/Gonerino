@@ -411,7 +411,7 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
         case 0:
             return 1;
         case 1:
-            return 4;
+            return 8;
         case 2:
             return 3;
         case 3:
@@ -440,7 +440,7 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
     if (indexPath.section == 0)
         return LocalizedString(@"Donate on Ko-fi");
     if (indexPath.section == 1)
-        return LocalizedString(@[@"Enable Gonerino", @"Show Gonerino Button", @"Block 'People also watched'", @"Block 'You might also like'"][indexPath.row]);
+        return LocalizedString(@[@"Enable Gonerino", @"Show Gonerino Button", @"Block 'People also watched'", @"Block 'You might also like'", @"Play Video Audio During Calls", @"Picture-in-Picture During Calls", @"Pause When Headphones Disconnect", @"Call Debug Messages"][indexPath.row]);
     if (indexPath.section == 2)
         return LocalizedString(@[@"Channels", @"Videos", @"Words"][indexPath.row]);
     if (indexPath.section == 3)
@@ -453,7 +453,11 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
         return LocalizedString(@[@"Remove blocked content from YouTube feeds",
                                  @"Display the quick toggle in the top navigation bar",
                                  @"Remove this recommendation section",
-                                 @"Remove this recommendation section"][indexPath.row]);
+                                 @"Remove this recommendation section",
+                                 @"Keep the video playing alongside the call, like Discord",
+                                 @"Allow picture-in-picture while you're on a call",
+                                 @"Stop the video instead of playing it out loud on the speaker",
+                                 @"Show on-screen messages about call audio, for testing"][indexPath.row]);
 
     if (indexPath.section == 2) {
         if (indexPath.row == 0)
@@ -484,13 +488,21 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
             return [defaults objectForKey:@"GonerinoShowButton"] == nil ? YES : [defaults boolForKey:@"GonerinoShowButton"];
         case 2:
             return [defaults boolForKey:@"GonerinoPeopleWatched"];
-        default:
+        case 3:
             return [defaults boolForKey:@"GonerinoMightLike"];
+        case 4:
+            return [defaults boolForKey:@"GonerinoCallAudio"];
+        case 5:
+            return [defaults boolForKey:@"GonerinoCallPiP"];
+        case 6:
+            return [defaults boolForKey:@"GonerinoPauseOnUnplug"];
+        default:
+            return [defaults boolForKey:@"GonerinoCallDebug"];
     }
 }
 
 - (void)switchChanged:(UISwitch *)sender {
-    NSArray *keys = @[@"GonerinoEnabled", @"GonerinoShowButton", @"GonerinoPeopleWatched", @"GonerinoMightLike"];
+    NSArray *keys = @[@"GonerinoEnabled", @"GonerinoShowButton", @"GonerinoPeopleWatched", @"GonerinoMightLike", @"GonerinoCallAudio", @"GonerinoCallPiP", @"GonerinoPauseOnUnplug", @"GonerinoCallDebug"];
     [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:keys[sender.tag]];
     [[NSUserDefaults standardUserDefaults] synchronize];
     [Util refreshPreferenceSnapshot];
@@ -756,7 +768,11 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
         @"gonerinoEnabled": @([defaults objectForKey:@"GonerinoEnabled"] == nil ? YES : [defaults boolForKey:@"GonerinoEnabled"]),
         @"showButton": @([defaults objectForKey:@"GonerinoShowButton"] == nil ? YES : [defaults boolForKey:@"GonerinoShowButton"]),
         @"blockPeopleWatched": @([defaults boolForKey:@"GonerinoPeopleWatched"]),
-        @"blockMightLike": @([defaults boolForKey:@"GonerinoMightLike"])
+        @"blockMightLike": @([defaults boolForKey:@"GonerinoMightLike"]),
+        @"callAudio": @([defaults boolForKey:@"GonerinoCallAudio"]),
+        @"callPiP": @([defaults boolForKey:@"GonerinoCallPiP"]),
+        @"pauseOnUnplug": @([defaults boolForKey:@"GonerinoPauseOnUnplug"]),
+        @"callDebug": @([defaults boolForKey:@"GonerinoCallDebug"])
     };
 }
 
@@ -816,7 +832,11 @@ static NSAttributedString *RenderedGonerinoChangelog(void) {
         @"gonerinoEnabled": @"GonerinoEnabled",
         @"showButton": @"GonerinoShowButton",
         @"blockPeopleWatched": @"GonerinoPeopleWatched",
-        @"blockMightLike": @"GonerinoMightLike"
+        @"blockMightLike": @"GonerinoMightLike",
+        @"callAudio": @"GonerinoCallAudio",
+        @"callPiP": @"GonerinoCallPiP",
+        @"pauseOnUnplug": @"GonerinoPauseOnUnplug",
+        @"callDebug": @"GonerinoCallDebug"
     };
     for (NSString *settingsKey in defaultKeys) {
         if ([settings[settingsKey] isKindOfClass:[NSNumber class]])
